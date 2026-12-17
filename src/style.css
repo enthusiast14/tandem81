@@ -1,0 +1,1763 @@
+@font-face {
+  font-family: Manrope;
+  src: url("@fontsource-variable/manrope/files/manrope-latin-wght-normal.woff2");
+  font-weight: 200 800;
+  font-display: swap;
+}
+@font-face {
+  font-family: Manrope;
+  src: url("@fontsource-variable/manrope/files/manrope-cyrillic-wght-normal.woff2");
+  font-weight: 200 800;
+  font-display: swap;
+  unicode-range: U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+@font-face {
+  font-family: Unbounded;
+  src: url("@fontsource-variable/unbounded/files/unbounded-latin-wght-normal.woff2");
+  font-weight: 200 900;
+  font-display: swap;
+}
+@font-face {
+  font-family: Unbounded;
+  src: url("@fontsource-variable/unbounded/files/unbounded-cyrillic-wght-normal.woff2");
+  font-weight: 200 900;
+  font-display: swap;
+  unicode-range: U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+:root {
+  --ink: #191914;
+  --paper: #faf9f5;
+  --line: #deded6;
+  --muted: #64635d;
+  --yellow: #ffe588;
+  --blue: #354ed9;
+  font:
+    16px/1.5 Manrope,
+    sans-serif;
+  color: var(--ink);
+  background: var(--paper);
+  font-weight: 550;
+}
+* {
+  box-sizing: border-box;
+}
+body,
+h1,
+h2,
+h3,
+p {
+  margin: 0;
+}
+::selection {
+  background: #c9beff;
+  color: #111;
+}
+.wrap {
+  width: min(90%, 1190px);
+  margin: auto;
+}
+a,
+button,
+input,
+select {
+  font: inherit;
+  color: inherit;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+a,
+button {
+  cursor: pointer;
+  text-decoration: none;
+}
+button {
+  border: none;
+  background: none;
+  padding: 0;
+}
+button:disabled {
+  cursor: default;
+}
+a:focus-visible,
+summary:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible {
+  outline: 3px solid var(--blue);
+  outline-offset: 3px;
+}
+main:focus {
+  outline: none;
+}
+.skip {
+  position: absolute;
+  top: -100px;
+  left: 1em;
+  padding: 12px;
+  background: white;
+  z-index: 10;
+}
+.skip:focus {
+  top: 0;
+}
+svg.lucide {
+  width: 20px;
+  height: 20px;
+  stroke-width: 2;
+  flex: none;
+  vertical-align: middle;
+}
+header {
+  border-bottom: 1px solid var(--line);
+}
+.head,
+.brand,
+nav,
+nav a,
+.switch,
+.row,
+.sectionTitle,
+.call,
+.call span,
+.btn,
+.chips,
+.chips a,
+.filters,
+.count,
+.views,
+.cardText,
+.back,
+.pill,
+.circle,
+.timer,
+.line > div,
+.notice,
+.team,
+.progressRow,
+.wordTools,
+.wordTools label,
+footer,
+.tabs,
+.tabs a {
+  display: flex;
+  align-items: center;
+}
+.head,
+.row,
+.sectionTitle,
+.filters,
+.cardText,
+.notice,
+.progressRow,
+footer {
+  justify-content: space-between;
+  gap: 14px;
+}
+.head {
+  height: 92px;
+}
+.brand {
+  gap: 10px;
+  font:
+    720 23px/1.2 Unbounded,
+    sans-serif;
+  letter-spacing: -1.1px;
+}
+.brand small {
+  display: block;
+  font: 750 12px/1.5 Manrope;
+  letter-spacing: 0.25px;
+  color: var(--muted);
+  margin-top: 1px;
+}
+nav {
+  height: 100%;
+  gap: clamp(22px, 3vw, 46px);
+  margin-right: 4%;
+}
+nav a {
+  font-size: 15px;
+  position: relative;
+  gap: 8px;
+  font-weight: 750;
+  height: 100%;
+  color: #676760;
+}
+nav a:hover,
+nav a[aria-current] {
+  color: var(--ink);
+}
+nav a[aria-current]::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 -1px;
+  height: 3px;
+  border-radius: 4px;
+  background: var(--ink);
+}
+nav svg.lucide {
+  width: 19px;
+}
+.switch {
+  border: 1px solid var(--line);
+  border-radius: 26px;
+  padding: 4px;
+  font-size: 13px;
+  font-weight: 800;
+  background: white;
+}
+.switch button {
+  border-radius: 20px;
+  width: 43px;
+  height: 31px;
+}
+.switch [aria-pressed="true"],
+.chips [aria-current],
+.btn {
+  background: var(--ink);
+  color: #fff;
+}
+main.wrap {
+  padding: 34px 0 64px;
+  min-height: 80vh;
+}
+.hero {
+  background: var(--yellow);
+  border-radius: 32px;
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  align-items: center;
+  min-height: clamp(324px, 26vw, 357px);
+  padding: 44px 4.35%;
+  overflow: hidden;
+}
+.intro {
+  max-width: 57%;
+}
+.eyebrow,
+small,
+.badge {
+  font-weight: 800;
+  font-size: 13px;
+}
+.eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  text-transform: uppercase;
+  letter-spacing: 1.55px;
+  font-size: 12px;
+}
+.dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 100%;
+  background: #ff6845;
+  box-shadow: 0 0 0 1.5px var(--ink);
+}
+.eyebrow i {
+  height: 3px;
+  width: 3px;
+  border-radius: 50%;
+  background: currentColor;
+}
+h1,
+h2,
+h3 {
+  font-weight: 800;
+  line-height: 1.14;
+  letter-spacing: -0.043em;
+  text-wrap: balance;
+}
+h1 {
+  font-size: clamp(32px, 3.8vw, 52px);
+}
+.hero h1 {
+  font-size: clamp(36px, 3.85vw, 51px);
+  font-family: Manrope;
+  letter-spacing: -0.058em;
+  margin: 19px 0 7px;
+  line-height: 1.1;
+}
+.hero h1.long {
+  font-size: clamp(32px, 3.25vw, 43px);
+}
+.intro p,
+.lessonHead p {
+  font-size: clamp(21px, 1.95vw, 27px);
+  letter-spacing: -0.03em;
+  font-weight: 600;
+  color: #655932;
+}
+.call {
+  margin-top: 34px;
+  gap: 23px;
+}
+.call span {
+  gap: 7px;
+  font-size: 14px;
+  font-weight: 750;
+  white-space: nowrap;
+}
+.call span svg {
+  width: 18px;
+}
+.btn,
+.pill,
+.circle,
+.chips a,
+.views button {
+  justify-content: center;
+  transition:
+    background 0.15s,
+    transform 0.15s,
+    color 0.15s;
+}
+.btn,
+.pill,
+.chips a {
+  font-weight: 750;
+  border-radius: 99px;
+  gap: 10px;
+  display: inline-flex;
+}
+.btn {
+  padding: 16px 26px;
+  gap: 20px;
+  line-height: 1.45;
+}
+.btn svg {
+  width: 22px;
+  height: 22px;
+}
+.btn:hover {
+  background: #34342f;
+  transform: translateY(-2px);
+}
+.friends {
+  width: 46%;
+  height: 96%;
+  position: absolute;
+  right: 2.1%;
+  bottom: 1.3%;
+  z-index: -1;
+}
+.speech text {
+  font-family: Manrope;
+  font-weight: 800;
+  letter-spacing: -1.5px;
+}
+.eyes {
+  transform-origin: center;
+  transform-box: fill-box;
+  animation: blink 4s both;
+}
+@keyframes blink {
+  0%,
+  34%,
+  38%,
+  75%,
+  79%,
+  100% {
+    transform: scaleY(1);
+  }
+  36%,
+  77% {
+    transform: scaleY(0.05);
+  }
+}
+.sectionTitle {
+  margin: 43px 0 21px;
+}
+h2 {
+  font-size: clamp(28px, 2.7vw, 36px);
+  letter-spacing: -0.046em;
+}
+.count {
+  gap: 14px;
+  font-size: 14px;
+  color: var(--muted);
+  font-weight: 700;
+}
+.track {
+  height: 8px;
+  width: 138px;
+  border-radius: 20px;
+  background: #e6e5df;
+  overflow: hidden;
+}
+.track div {
+  height: 100%;
+  background: var(--blue);
+  border-radius: 20px;
+}
+.chips {
+  gap: 9px;
+  overflow: auto;
+  scrollbar-width: none;
+  padding: 5px;
+  margin: -5px;
+}
+.chips a,
+.pill {
+  border: 1px solid var(--line);
+  font-size: 14px;
+  padding: 10px 18px;
+  white-space: nowrap;
+  font-weight: 700;
+  gap: 7px;
+  background-color: #fff;
+  line-height: 1.45;
+}
+.chips [aria-current] {
+  background: var(--ink);
+  border-color: var(--ink);
+}
+.chips svg.lucide,
+.pill svg.lucide {
+  width: 16px;
+  height: 16px;
+}
+.chips a:not([aria-current]):hover,
+.pill:hover {
+  background: #efeee9;
+}
+.views {
+  gap: 3px;
+  padding: 3px;
+  background: #eeede7;
+  border-radius: 13px;
+}
+.views button {
+  border-radius: 10px;
+  background: transparent;
+  color: var(--muted);
+  height: 35px;
+  width: 38px;
+}
+.views button[aria-pressed="true"] {
+  color: var(--ink);
+  background: #fff;
+  box-shadow: 0 1px 3px #0001;
+}
+.grid {
+  margin-top: 24px;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+}
+.card {
+  position: relative;
+  background: white;
+  border-radius: 23px;
+  box-shadow: 0 0 0 1px #25241914;
+  transition: box-shadow 0.25s;
+}
+.card > a {
+  display: block;
+  border-radius: inherit;
+  overflow: hidden;
+  height: 100%;
+}
+.card:hover {
+  box-shadow:
+    0 0 0 1px #25241924,
+    0 6px 24px #2321150a;
+}
+.cover {
+  height: 164px;
+  position: relative;
+  display: grid;
+  place-items: center;
+}
+.cover > svg {
+  transition: transform 0.28s ease;
+  width: 190px;
+  height: 146px;
+  margin-top: 8px;
+}
+.card:hover .cover > svg {
+  transform: scale(1.055) rotate(-4deg);
+}
+.badge,
+.card > .circle,
+.lessonHead > .circle {
+  position: absolute;
+  background: #fff;
+  top: 16px;
+}
+.badge {
+  left: 16px;
+  border-radius: 30px;
+  padding: 6px 13px;
+  font-size: 13px;
+  line-height: 1.45;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+.badge svg {
+  width: 16px;
+  height: 16px;
+}
+.circle {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  display: inline-flex;
+  flex: none;
+}
+.circle:hover {
+  background-color: #eeeee9;
+}
+.card > .circle,
+.lessonHead > .circle {
+  right: 16px;
+  width: 36px;
+  height: 36px;
+}
+.card > .circle:hover,
+.lessonHead > .circle:hover {
+  transform: scale(1.09);
+}
+.card > .circle svg {
+  width: 18px;
+}
+.cardText {
+  padding: 20px 23px 23px;
+}
+h3 {
+  font-size: 23px;
+  letter-spacing: -0.036em;
+}
+.cardText p,
+.lessonHead p {
+  margin-top: 6px;
+  color: var(--muted);
+}
+.cardText > svg.lucide {
+  align-self: flex-start;
+  width: 23px;
+  height: 23px;
+  margin-top: 2px;
+}
+.rows {
+  grid-template-columns: 1fr;
+  gap: 14px;
+}
+.rows .card > a {
+  display: flex;
+  align-items: center;
+  padding: 10px 64px 10px 10px;
+}
+.rows .cover {
+  width: 128px;
+  border-radius: 16px;
+  height: 100px;
+  flex-shrink: 0;
+}
+.rows .cover > svg {
+  width: 120px;
+  height: 92px;
+  margin: 0;
+}
+.rows .badge,
+.rows .cardText > svg {
+  display: none;
+}
+.rows .cardText {
+  padding: 5px 16px;
+}
+.rows .cardText small {
+  display: block;
+  margin-bottom: 4px;
+}
+.rows .card > .circle {
+  top: calc(50% - 18px);
+  background: #f5f4ee;
+}
+footer.wrap {
+  padding: 24px 0;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 14px;
+}
+main.lesson,
+main.words,
+main.progress {
+  max-width: 960px;
+}
+.row {
+  flex-wrap: wrap;
+}
+.back {
+  display: inline-flex;
+  gap: 7px;
+  font-size: 15px;
+  font-weight: 750;
+}
+.back:hover,
+.phrases a:hover,
+.progressRow:hover {
+  color: var(--blue);
+}
+.panel,
+.lessonHead {
+  padding: clamp(22px, 3.4vw, 42px);
+  border: 1px solid var(--line);
+  border-radius: 25px;
+  background: white;
+  margin-top: 24px;
+}
+.lessonHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: relative;
+  border: none;
+  gap: 14px;
+}
+.lessonHead h1 {
+  margin-top: 12px;
+  font-size: clamp(28px, 4vw, 44px);
+}
+.lessonHead p {
+  font-size: 22px;
+  color: var(--ink);
+}
+.lessonHead > svg {
+  flex: none;
+}
+.tabs {
+  gap: 6px;
+  margin: 22px 0 0;
+}
+.tabs a {
+  flex: auto;
+  justify-content: center;
+  border-radius: 14px;
+  padding: 13px 10px;
+  font-size: 15px;
+  font-weight: 750;
+  background: #efeee9;
+}
+.tabs [aria-current] {
+  background: var(--ink);
+  color: white;
+}
+.panel h2 {
+  font-size: 30px;
+}
+.panel h3 {
+  margin: 24px 0 14px;
+}
+.panel > p,
+.tip,
+.notice {
+  margin: 18px 0;
+  line-height: 1.68;
+  text-wrap: pretty;
+}
+.panel p:last-child {
+  margin-bottom: 0;
+}
+.panel small {
+  color: #565550;
+  font-size: 14px;
+}
+.timer {
+  align-items: center;
+  gap: 3px;
+}
+.timer b {
+  font-variant-numeric: tabular-nums;
+  font-size: 23px;
+  margin-right: 8px;
+}
+.timer button,
+.line button {
+  background: #f3f2ed;
+}
+.timer .circle:hover,
+.line .circle:hover {
+  background: #e2e0d9;
+}
+.timer svg.lucide,
+.line svg.lucide {
+  width: 17px;
+}
+.tip,
+.notice {
+  padding: 18px 20px;
+  background: #f3f0ff;
+  gap: 12px;
+  border-radius: 18px;
+}
+.tip {
+  display: flex;
+  align-items: flex-start;
+}
+.tip > svg {
+  margin-top: 4px;
+}
+.notice {
+  flex-wrap: wrap;
+  background: #f4f4ef;
+}
+.line {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  border-top: 1px solid #eae9e2;
+  padding: 13px 0;
+  gap: 22px;
+}
+.line > div {
+  gap: 11px;
+  font-weight: 750;
+}
+.line > div:only-child {
+  grid-column: span 2;
+}
+.line > div + div {
+  font-weight: 550;
+  color: #5e5e58;
+}
+details summary {
+  cursor: pointer;
+  font-size: 21px;
+  font-weight: 800;
+  margin: 20px 0;
+}
+details button.pill {
+  margin-bottom: 16px;
+}
+.bottom {
+  border-top: 1px solid var(--line);
+  margin-top: 28px;
+  padding-top: 24px;
+}
+.quiz {
+  margin-top: 20px;
+}
+.quiz > button {
+  margin: 10px 0;
+  display: block;
+  width: 100%;
+  padding: 16px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  text-align: left;
+}
+.quiz button:not(:disabled):hover {
+  background: #f2f1e9;
+}
+.quiz .right,
+.complete {
+  background: #bde9cf;
+}
+.quiz .wrong {
+  background: #ffccb8;
+}
+.quiz svg {
+  margin-left: 12px;
+}
+.toast {
+  position: fixed;
+  bottom: 32px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: var(--ink);
+  color: white;
+  border-radius: 22px;
+  padding: 13px 24px;
+  z-index: 5;
+  max-width: 90%;
+  width: max-content;
+}
+.duo {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 22px;
+}
+.yellow {
+  background: var(--yellow);
+  border-color: transparent;
+}
+.yellow .timer button {
+  background: #fff;
+}
+.question {
+  margin: 40px 0;
+}
+.question h2 {
+  font-size: 36px;
+}
+.question p {
+  margin-top: 10px;
+  font-size: 20px;
+}
+.practice .row + .row,
+.practice .back {
+  margin-top: 28px;
+}
+.practice select {
+  max-width: 72%;
+}
+.practice .btn {
+  font-size: 15px;
+  padding: 13px 18px;
+}
+.team {
+  gap: 12px;
+  padding: 14px 0;
+  border-top: 1px solid var(--line);
+}
+.team b {
+  background: #f1f0eb;
+  border-radius: 12px;
+  padding: 8px 18px;
+}
+.team:nth-of-type(even) b {
+  background: #dcd3ff;
+}
+.team:nth-of-type(odd) b {
+  background: #bde9cf;
+}
+select,
+input,
+.wordTools label {
+  min-width: 0;
+  background: white;
+  max-width: 100%;
+  padding: 14px 18px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  font-size: 16px;
+}
+select {
+  cursor: pointer;
+  text-overflow: ellipsis;
+}
+.wordTools {
+  gap: 16px;
+  margin: 26px 0;
+}
+.wordTools label {
+  flex: 1;
+  padding: 0 14px;
+}
+.wordTools input {
+  width: 100%;
+  padding: 14px 10px;
+  border: none;
+}
+.phrases {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 480px;
+}
+.phrases h3,
+.progress .panel h3 {
+  margin: 0 0 20px;
+}
+.progressRow {
+  border-top: 1px solid var(--line);
+  padding: 14px 0;
+  font-weight: 700;
+}
+.progressRow span {
+  border: 1px solid var(--line);
+  font-size: 14px;
+  min-width: 33px;
+  height: 33px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+}
+.progressRow > svg {
+  margin-left: auto;
+}
+.progress .track {
+  width: 100%;
+  margin: 24px 0;
+  background: #ffffffa8;
+}
+@media (max-width: 1090px) {
+  .wrap {
+    width: 93%;
+  }
+  .chips {
+    gap: 6px;
+  }
+  .chips a {
+    padding: 9px 13px;
+    font-size: 13px;
+  }
+  nav {
+    margin-right: 0;
+    gap: 22px;
+  }
+  .call {
+    gap: 14px;
+  }
+  .call span {
+    font-size: 13px;
+  }
+  .btn {
+    padding: 15px 20px;
+    gap: 12px;
+  }
+  .grid {
+    gap: 16px;
+  }
+  .cover {
+    height: 150px;
+  }
+  .cardText {
+    padding: 18px;
+  }
+  .cardText h3 {
+    font-size: 21px;
+  }
+  .cardText p {
+    font-size: 15px;
+  }
+  .card > .circle {
+    right: 12px;
+    top: 12px;
+  }
+  .badge {
+    left: 12px;
+    top: 12px;
+    font-size: 12px;
+  }
+  .cover > svg {
+    width: 168px;
+    height: 128px;
+    margin-top: 20px;
+  }
+}
+@media (max-width: 880px) {
+  .grid:not(.rows) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .head {
+    height: 80px;
+  }
+  .brand {
+    font-size: 20px;
+    gap: 6px;
+  }
+  .brand > svg {
+    width: 46px;
+  }
+  nav {
+    gap: 18px;
+  }
+  nav a {
+    font-size: 14px;
+    gap: 5px;
+  }
+  nav svg.lucide {
+    width: 17px;
+  }
+  .hero {
+    min-height: 290px;
+    padding: 31px 3.5%;
+  }
+  .hero h1 {
+    font-size: 34px;
+  }
+  .intro {
+    max-width: 56%;
+  }
+  .friends {
+    width: 44%;
+    right: 1%;
+  }
+  .call {
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 23px;
+  }
+  .call .btn {
+    font-size: 14px;
+    padding: 14px 16px;
+  }
+  .call span {
+    gap: 4px;
+  }
+  .duo {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+  .sectionTitle {
+    margin-top: 32px;
+  }
+  .tabs {
+    gap: 4px;
+  }
+  .tabs a {
+    font-size: 13px;
+  }
+}
+@media (max-width: 760px) {
+  .wrap {
+    width: 91%;
+  }
+  .head {
+    height: 74px;
+  }
+  .brand {
+    font-size: 21px;
+  }
+  .brand > svg {
+    width: 47px;
+  }
+  nav {
+    position: fixed;
+    inset: auto 0 0;
+    background: #fff;
+    z-index: 6;
+    border-top: 1px solid var(--line);
+    height: auto;
+    padding: 7px 4px calc(7px + env(safe-area-inset-bottom));
+    justify-content: space-around;
+    gap: 0;
+  }
+  nav a {
+    height: 54px;
+    font-size: 11.5px;
+    flex-direction: column;
+    gap: 4px;
+    justify-content: center;
+    width: 23%;
+    border-radius: 14px;
+  }
+  nav svg.lucide {
+    width: 21px;
+    height: 21px;
+  }
+  nav a[aria-current] {
+    background: var(--yellow);
+  }
+  nav a[aria-current]::after {
+    display: none;
+  }
+  main.wrap {
+    padding: 20px 0 38px;
+  }
+  .toast {
+    bottom: calc(80px + env(safe-area-inset-bottom));
+    font-size: 14px;
+  }
+  footer.wrap {
+    padding-bottom: calc(100px + env(safe-area-inset-bottom));
+    font-size: 12px;
+  }
+  .hero {
+    flex-direction: column;
+    padding: 23px 15px 22px;
+    border-radius: 24px;
+    text-align: center;
+  }
+  .intro {
+    display: contents;
+  }
+  .hero h1,
+  .hero h1.long {
+    font-size: clamp(26px, 7vw, 35px);
+    margin: 12px 0 3px;
+    letter-spacing: -0.05em;
+  }
+  .eyebrow {
+    font-size: 10px;
+    gap: 10px;
+  }
+  .dot {
+    width: 8px;
+    height: 8px;
+  }
+  .intro p {
+    font-size: 18px;
+  }
+  .friends {
+    position: static;
+    height: auto;
+    width: min(87%, 320px);
+    margin: 10px 0;
+  }
+  .call {
+    order: 2;
+    margin: 0;
+    justify-content: center;
+    column-gap: 13px;
+  }
+  .call span {
+    font-size: 12px;
+    gap: 5px;
+  }
+  .call .btn {
+    font-size: 14px;
+    gap: 10px;
+    padding: 13px 17px;
+  }
+  .call .btn svg {
+    width: 18px;
+    height: 18px;
+  }
+  .sectionTitle {
+    margin: 28px 0 17px;
+  }
+  .sectionTitle h2 {
+    font-size: 26px;
+  }
+  .count {
+    font-size: 12px;
+    gap: 5px;
+    flex-direction: column;
+  }
+  .count .track {
+    height: 5px;
+    width: 100%;
+  }
+  .views {
+    display: none;
+  }
+  .chips {
+    margin-right: -4.8%;
+    padding-right: 5%;
+    gap: 8px;
+  }
+  .chips a {
+    font-size: 13px;
+    padding: 10px 15px;
+  }
+  .grid {
+    margin-top: 17px;
+  }
+  .cardText {
+    padding: 17px 19px;
+  }
+  .lessonHead {
+    padding: 22px 58px 22px 20px;
+    border-radius: 20px;
+    margin-top: 15px;
+  }
+  .lessonHead > svg {
+    display: none;
+  }
+  .lessonHead h1 {
+    font-size: 26px;
+  }
+  .lessonHead p {
+    font-size: 18px;
+  }
+  .lessonHead small {
+    font-size: 11.5px;
+  }
+  .lesson .pill {
+    font-size: 13px;
+    padding: 10px 12px;
+  }
+  .lesson .back {
+    font-size: 14px;
+  }
+  .row {
+    gap: 10px;
+  }
+  .tabs {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    margin: 14px 0 0;
+    gap: 5px;
+  }
+  .tabs a {
+    grid-column: span 2;
+    font-size: 12px;
+    padding: 12px 3px;
+    border-radius: 13px;
+  }
+  .tabs a:nth-child(n + 4) {
+    grid-column: span 3;
+  }
+  .panel {
+    border-radius: 20px;
+    margin-top: 15px;
+    padding: 19px;
+    font-size: 15px;
+  }
+  .panel h2 {
+    font-size: 23px;
+  }
+  .panel h3 {
+    font-size: 20px;
+  }
+  .timer b {
+    font-size: 19px;
+  }
+  .timer {
+    gap: 5px;
+  }
+  .timer .circle,
+  .line .circle {
+    width: 36px;
+    height: 36px;
+  }
+  .line {
+    grid-template-columns: 1fr;
+    gap: 5px;
+  }
+  .line > div {
+    gap: 10px;
+  }
+  .line > div:only-child {
+    grid-column: 1;
+  }
+  .tip,
+  .notice {
+    padding: 14px;
+    font-size: 14px;
+  }
+  .bottom .btn {
+    font-size: 14px;
+    padding: 14px 15px;
+  }
+  .team b {
+    padding: 7px 13px;
+  }
+  .team {
+    gap: 8px;
+  }
+  .practice select {
+    max-width: 67%;
+  }
+  .wordTools {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 10px;
+    margin: 17px 0;
+  }
+  .wordTools input {
+    font-size: 16px;
+    padding: 13px 6px;
+  }
+  .wordTools label {
+    padding: 0 10px;
+  }
+  .question {
+    margin: 26px 0;
+  }
+  .question h2 {
+    font-size: 28px;
+  }
+}
+@media (max-width: 590px) {
+  .grid:not(.rows) {
+    grid-template-columns: 1fr;
+    gap: 19px;
+  }
+  .cover {
+    height: 152px;
+  }
+  .cover > svg {
+    height: 137px;
+    width: 185px;
+    margin-top: 7px;
+  }
+  .badge {
+    left: 15px;
+    top: 15px;
+  }
+  .card > .circle {
+    right: 15px;
+    top: 15px;
+  }
+  .rows .cover {
+    width: 82px;
+    height: 80px;
+  }
+  .rows .cover > svg {
+    width: 80px;
+    height: auto;
+  }
+  .rows .cardText h3 {
+    font-size: 17px;
+  }
+}
+@media (max-width: 399px) {
+  .call {
+    column-gap: 9px;
+  }
+  .call .btn {
+    font-size: 13px;
+    padding: 12px 14px;
+    gap: 6px;
+  }
+  .call span svg {
+    width: 15px;
+  }
+  .hero {
+    padding-inline: 10px;
+  }
+  .sectionTitle h2 {
+    font-size: 23px;
+  }
+  .call span {
+    font-size: 11px;
+  }
+  .count {
+    font-size: 11px;
+  }
+  .panel {
+    padding: 16px;
+  }
+  .panel h2 {
+    font-size: 22px;
+  }
+}
+@media (max-width: 355px) {
+  .call .btn {
+    flex-basis: 100%;
+  }
+  .call {
+    width: 87%;
+  }
+  .lesson .row .pill {
+    font-size: 12px;
+  }
+  .tabs a {
+    font-size: 11px;
+  }
+  .sectionTitle h2 {
+    font-size: 21px;
+  }
+  .lessonHead small {
+    font-size: 11px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}
+.starter {
+  background: #f5f4ed;
+  padding: 17px 19px;
+  border-radius: 17px;
+  margin: 18px 0;
+}
+.starter summary {
+  font-size: 16px;
+  margin: 0;
+}
+.starter summary svg {
+  margin: 0 6px;
+}
+.starter > p {
+  margin: 16px 0;
+}
+.sound {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 0;
+  border-top: 1px solid var(--line);
+}
+.sound strong {
+  font-size: 18px;
+}
+.sound p {
+  color: #595852;
+  margin-top: 3px;
+}
+.sound button {
+  background: white;
+}
+.review .tip {
+  align-items: center;
+}
+.review h2 svg {
+  width: 24px;
+  height: 24px;
+}
+.reviewLink {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  background: #dcd3ff;
+  border-radius: 20px;
+  padding: 17px 24px;
+  margin-top: 18px;
+  font-weight: 800;
+}
+.reviewLink svg {
+  flex: none;
+}
+.rubric label {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 10px 0;
+}
+.rubric input {
+  width: 21px;
+  height: 21px;
+  flex-shrink: 0;
+  margin: 1px;
+  accent-color: var(--blue);
+}
+.panel .lessonNote {
+  font-size: 14px;
+  color: #565550;
+}
+.soundRecall {
+  border-top: 1px solid var(--line);
+  padding: 12px 0;
+}
+.soundRecall summary {
+  font-weight: 700;
+}
+.soundRecall > div {
+  color: var(--blue);
+}
+html {
+  scroll-padding-bottom: 100px;
+}
+.jump {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin: 17px 0;
+}
+.jump select {
+  padding: 9px 10px;
+  max-width: 65%;
+  font-size: 15px;
+}
+.jump small {
+  color: var(--muted);
+  font-size: 12px;
+}
+.duo > .panel {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.team {
+  flex-wrap: wrap;
+}
+@media (max-width: 420px) {
+  .practice .row select {
+    flex: 1;
+    min-width: 0;
+    max-width: 100%;
+  }
+  .team b {
+    font-size: 14px;
+    padding: 7px 9px;
+  }
+}
+.guide {
+  background: white;
+  border: 1px solid var(--line);
+  border-radius: 24px;
+  padding: 20px 26px;
+  margin-top: 22px;
+}
+.guideBar,
+.guideBar > div,
+.choices,
+.printLink,
+.scoreLine,
+.week,
+.week > div,
+.listen,
+.guide summary,
+.roleChoice {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.guideBar,
+.scoreLine,
+.guide summary,
+.week {
+  justify-content: space-between;
+}
+.guideBar,
+.week,
+.choices {
+  flex-wrap: wrap;
+}
+.guideBar {
+  margin-bottom: 13px;
+  font-size: 19px;
+  letter-spacing: -0.03em;
+}
+.guideBar > div:first-child svg {
+  color: #354ed9;
+}
+.level {
+  font-size: 14px;
+  letter-spacing: 0;
+  padding: 7px 14px;
+  border-radius: 20px;
+  font-weight: 800;
+}
+.level.en,
+.r0,
+.roleChoice button:first-child {
+  background: #e5deff;
+}
+.level.ru,
+.r1,
+.roleChoice button:last-child {
+  background: #ceefda;
+}
+.guide details,
+.scoreLine,
+.fold,
+.week,
+.self > div {
+  border-top: 1px solid var(--line);
+}
+.guide summary,
+.fold summary {
+  font-size: 16px;
+  cursor: pointer;
+  margin: 0;
+  padding: 14px 0;
+}
+.guide details[open] summary svg {
+  transform: rotate(180deg);
+}
+.guideGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 22px;
+  padding-bottom: 15px;
+}
+.guide h3 {
+  font-size: 21px;
+}
+.guide p,
+.round p,
+.self p,
+.target p,
+.prep p {
+  margin: 12px 0 16px;
+  line-height: 1.55;
+}
+.guide summary::-webkit-details-marker {
+  display: none;
+}
+.printLink {
+  border-top: 1px solid var(--line);
+  padding-top: 15px;
+  color: var(--blue);
+  font-weight: 750;
+}
+.week,
+.scoreLine {
+  padding: 14px 0;
+}
+.week > b {
+  width: 24%;
+}
+.week > span {
+  width: 45%;
+}
+.week a {
+  font-size: 14px;
+  padding: 9px 13px;
+}
+.goalText {
+  display: block;
+  color: #57564e;
+  font-size: 14px;
+  font-weight: 550;
+  margin-top: 10px;
+  line-height: 1.45;
+}
+.target {
+  padding: 18px 20px;
+  margin-top: 20px;
+  background: #f4f3ed;
+  border-radius: 18px;
+}
+.target p,
+.soundBox p {
+  margin: 9px 0 0;
+}
+.choices .on,
+.roundSteps button[aria-pressed="true"] {
+  background: var(--ink);
+  color: white;
+}
+.choices .on:hover {
+  background: #32322d;
+}
+.roundSteps {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+  margin: 20px 0;
+}
+.roundSteps button {
+  display: grid;
+  justify-items: center;
+  gap: 5px;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  padding: 12px 4px;
+  font-size: 15px;
+}
+.roundSteps button small {
+  color: inherit;
+  font-size: 13px;
+}
+.roundSteps button:hover {
+  border-color: var(--ink);
+}
+.round .advance {
+  margin-top: 22px;
+  padding: 13px 22px;
+}
+.listen,
+.soundBox,
+.gap,
+.roleCard {
+  padding: 20px;
+  margin: 18px 0;
+  border-radius: 18px;
+}
+.listen,
+.soundBox {
+  background: #fff0b7;
+}
+.listen .circle {
+  background: white;
+}
+.gap {
+  background: #f0edff;
+}
+.gap > p {
+  font-size: 19px;
+}
+.gap > p[role] {
+  font-size: 16px;
+}
+.gap .yes {
+  background: #bceacb;
+}
+.gap .no {
+  background: #ffc9b8;
+}
+.roleChoice button {
+  flex: 1;
+  padding: 26px 8px;
+  font-size: 20px;
+  font-weight: 800;
+  border-radius: 19px;
+}
+.roleChoice {
+  margin-bottom: 20px;
+}
+.roleCard .btn {
+  margin-top: 14px;
+  padding: 12px 23px;
+}
+.roleCard summary {
+  font-size: 16px;
+}
+.self > div {
+  padding-bottom: 16px;
+}
+.prep {
+  background: #f9f8f2;
+  padding: 10px 20px;
+  border-radius: 16px;
+  margin: 20px 0;
+}
+.round .line > div {
+  line-height: 1.5;
+}
+@media (max-width: 850px) {
+  .week > b,
+  .week > span {
+    width: 100%;
+  }
+  .guideGrid {
+    grid-template-columns: 1fr;
+  }
+}
+@media (max-width: 600px) {
+  .guide {
+    padding: 16px 18px;
+    border-radius: 20px;
+    margin-top: 15px;
+  }
+  .guideBar {
+    font-size: 18px;
+  }
+  .level {
+    font-size: 13px;
+    padding: 7px 10px;
+  }
+  .guide summary,
+  .printLink {
+    font-size: 15px;
+  }
+  .roundSteps {
+    gap: 4px;
+  }
+  .roundSteps button {
+    font-size: 13px;
+    padding: 12px 0;
+    border-radius: 12px;
+  }
+  .roundSteps button small {
+    font-size: 12px;
+  }
+  .round p,
+  .target p,
+  .self p,
+  .prep p {
+    font-size: 16px;
+  }
+  .target,
+  .gap,
+  .listen,
+  .roleCard,
+  .soundBox {
+    padding: 14px;
+  }
+  .choices {
+    gap: 6px;
+  }
+  .choices .pill {
+    padding: 10px 12px;
+    font-size: 14px;
+  }
+  .roleChoice button {
+    font-size: 17px;
+  }
+}
+@media (max-width: 365px) {
+  .roundSteps {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .guideBar > div {
+    flex-wrap: wrap;
+  }
+  .level {
+    font-size: 12px;
+  }
+}
